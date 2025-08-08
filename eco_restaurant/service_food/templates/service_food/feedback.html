@@ -1,0 +1,72 @@
+{% extends "common_code/base.html" %}
+{% load static %}
+{% block title %} feedback {% endblock %}
+{% block class %} class="sub_page" {% endblock class %}
+
+{% block feedback_status %} active  {% endblock feedback_status %}
+{% block main-content %}
+<!-- feedback section -->
+
+<section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          Book A Table
+        </h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form_container">
+            <form action="{% url 'feedback' %}" method="POST">
+              {% csrf_token %}
+              <div>
+                <input type="text" class="form-control" name="User_name" placeholder="Your Name" />
+              </div>
+              <div>
+                <textarea class="form-control" id="exampleFormControlTextarea1" name="Description" placeholder="Describe your experience here"  rows="3"></textarea>
+                
+              </div>
+             
+              <div>
+                <select class="form-control nice-select wide" name="rating">
+                  <option value="" disabled selected>
+                    Please Give Us Rating?
+                  </option>
+                  <option value="1">
+                    1
+                  <option value="2">
+                    2
+                  </option>
+                  <option value="3">
+                    3
+                  </option>
+                  <option value="4">
+                    4
+                  </option>
+                  <option value="5">
+                    5
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label for="formFileLg" class="form-label" name="image">Select Image </label>
+                 <input class="form-control form-control-lg" id="formFileLg" type="file">
+              </div>
+              
+              <div class="btn_box">
+                <button>
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+<!-- end feedback section-->
+
+
+{% endblock main-content %}
